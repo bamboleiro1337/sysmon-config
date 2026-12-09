@@ -363,6 +363,15 @@
 		</NetworkConnect>
 	</RuleGroup>
 
+	<!--ADDED: Direct-to-KDC (port 88) connections from non-lsass processes [UC08 rule 100085]-->
+	<RuleGroup name="kdc_direct_nonlsass" groupRelation="and">
+		<NetworkConnect onmatch="include">
+		<DestinationPort condition="is">88</DestinationPort>
+		<Image condition="excludes">lsass.exe</Image>
+		</NetworkConnect>
+	</RuleGroup>
+
+		
 	<RuleGroup name="" groupRelation="or">
 		<NetworkConnect onmatch="exclude">
 			<!--SECTION: Microsoft-->
