@@ -389,6 +389,20 @@
 		</NetworkConnect>
 	</RuleGroup>
 
+
+	<!-- ADDED -->
+	<NetworkConnect onmatch="include">
+	  <Image condition="contains any">\Users\Public\;\AppData\;\Temp\;\Downloads\;\ProgramData\</Image>
+	</NetworkConnect>
+	<ImageLoad onmatch="include">
+	  <Rule groupRelation="and">
+	    <Signed condition="is">false</Signed>
+	    <ImageLoaded condition="contains any">\Users\Public\;\AppData\;\Temp\;\Downloads\;\ProgramData\</ImageLoaded>
+	  </Rule>
+	</ImageLoad>
+
+
+		
 	<!--SYSMON EVENT ID 4 : RESERVED FOR SYSMON SERVICE STATUS MESSAGES-->
 
 		<!--DATA: UtcTime, State, Version, SchemaVersion-->
